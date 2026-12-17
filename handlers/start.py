@@ -6,13 +6,22 @@ from services import history
 
 router = Router()
 
+TEXT = (
+    "🎬 Забыл название фильма?\n\n"
+    "Опиши сюжет так, как помнишь: герои, сцены, год, страна, актёры, что угодно. "
+    "Я поищу в интернете и покажу самые вероятные варианты.\n\n"
+    "Если вариант не подошёл, допиши детали следующим сообщением, и я учту их.\n"
+    "/new — начать новый поиск"
+)
+
 
 @router.message(CommandStart())
 async def cmd_start(message: Message):
-    await message.answer("Привет! Напиши мне что-нибудь, а я отвечу с помощью LLM.")
-
-
-@router.message(Command("reset"))
-async def cmd_reset(message: Message):
     history.clear(message.from_user.id)
-    await message.answer("История диалога очищена.")
+    await message.answer(TEXT)
+
+
+@router.message(Command("new"))
+async def cmd_new(message: Message):
+    history.clear(message.from_user.id)
+    await message.answer("Готово, начинаем заново. Опиши фильм, который ищешь.")
